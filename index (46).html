@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECO PROMPT — EDF</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--orange:#FF6D00;--orange-l:#FF8A30;--bg:#080808;--card:#0F0F0F;--white:#fff;--g70:rgba(255,255,255,.7);--g50:rgba(255,255,255,.5);--g35:rgba(255,255,255,.35);--g20:rgba(255,255,255,.2);--g10:rgba(255,255,255,.1);--g06:rgba(255,255,255,.06);--green:#00C853;--red:#FF3B30}
+html{scroll-behavior:smooth}
+body{background:#000;color:var(--white);font-family:'Space Grotesk',sans-serif;overflow-x:hidden}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:22px 48px;display:flex;justify-content:space-between;align-items:center;transition:all .4s}
+nav.transparent{background:transparent}
+nav.solid{background:rgba(8,8,8,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--g06)}
+.nav-l{font-family:'Space Mono',monospace;font-size:18px;font-weight:700;letter-spacing:-1px;text-transform:uppercase;display:flex;align-items:center;gap:6px}
+.nav-l .dot{width:7px;height:7px;background:var(--orange);border-radius:50%}
+.nav-r{display:flex;align-items:center;gap:20px}
+.nav-edf{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--g35)}
+.nav-cta{font-family:'Space Mono',monospace;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--bg);background:var(--orange);padding:9px 18px;border:none;border-radius:50px;cursor:pointer;transition:all .3s}
+.nav-cta:hover{background:var(--orange-l)}
+
+/* ===== HERO — FULL IMAGE ===== */
+.hero-visual{
+  width:100%;
+  height:100vh;
+  background:#000 url('https://i.imgur.com/VBzhJ1O.png') center center / contain no-repeat;
+  position:relative;
+}
+.scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-family:'Space Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.15);animation:fade 3s ease-in-out infinite}
+@keyframes fade{0%,100%{opacity:.15}50%{opacity:.4}}
+
+/* ===== SITE ===== */
+.site{background:var(--bg)}
+.sec-h{padding:100px 48px 40px;max-width:1200px;margin:0 auto}
+.sec-h h2{font-family:'Space Mono',monospace;font-size:clamp(28px,5vw,48px);font-weight:700;letter-spacing:-2px;text-transform:uppercase;line-height:.95;margin-bottom:10px}
+.sec-h p{color:var(--g35);font-size:15px;max-width:500px;line-height:1.7}
+.hero-intro{padding:80px 48px;max-width:1200px;margin:0 auto}
+.hero-ey{font-family:'Space Mono',monospace;font-size:11px;color:var(--g35);letter-spacing:3px;text-transform:uppercase;margin-bottom:24px;display:flex;align-items:center;gap:10px}
+.hero-ey .sq{width:8px;height:8px;background:var(--orange)}
+.hero-intro h1{font-family:'Space Mono',monospace;font-size:clamp(44px,7vw,72px);font-weight:700;line-height:.95;letter-spacing:-3px;text-transform:uppercase;margin-bottom:10px}
+.hero-intro h1 .o{color:var(--orange)}
+.hero-sub-text{font-family:'Space Mono',monospace;font-size:13px;color:var(--g35);letter-spacing:4px;text-transform:uppercase;margin-bottom:28px}
+.hero-desc{font-size:17px;line-height:1.8;color:var(--g35);margin-bottom:32px;max-width:600px}
+.hero-desc strong{color:var(--g70)}
+.hero-desc .hl{color:var(--orange);font-weight:700}
+.hero-badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px}
+.hb{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:6px 12px;border:1px solid var(--g10);border-radius:50px;color:var(--g35);cursor:pointer;transition:all .2s}
+.hb.active{border-color:rgba(255,109,0,.3);color:var(--orange);background:rgba(255,109,0,.06)}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn-o{font-family:'Space Mono',monospace;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--white);background:var(--orange);padding:16px 32px;border-radius:60px;border:none;cursor:pointer;transition:all .3s;text-decoration:none}
+.btn-o:hover{background:var(--orange-l);box-shadow:0 0 24px rgba(255,109,0,.2)}
+.btn-gh{font-family:'Space Mono',monospace;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--g35);padding:14px 32px;border-radius:60px;border:1px solid var(--g10);background:transparent;text-decoration:none;transition:all .3s;cursor:pointer}
+.btn-gh:hover{border-color:var(--g35);color:var(--white)}
+.stats-section{margin:0 48px;border-top:1px solid var(--g06);border-bottom:1px solid var(--g06)}
+.stats-row{display:flex}
+.stat-i{flex:1;padding:28px 24px;border-right:1px solid var(--g06);transition:background .2s}
+.stat-i:last-child{border-right:none}
+.stat-i:hover{background:rgba(255,255,255,.01)}
+.stat-v{font-family:'Space Mono',monospace;font-size:32px;font-weight:700}
+.stat-l{font-size:12px;color:var(--g35);margin-top:4px;line-height:1.4}
+.stat-l strong{color:var(--g70)}
+.stat-explain{font-size:11px;color:var(--g20);margin-top:8px;line-height:1.5;max-width:280px}
+.stat-src{font-family:'Space Mono',monospace;font-size:8px;color:var(--g20);margin-top:6px;letter-spacing:1px;text-transform:uppercase;opacity:.6}
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:0 48px;max-width:1200px;margin:0 auto}
+.how-card{background:var(--card);border:1px solid var(--g06);border-radius:16px;padding:32px 24px;min-height:240px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;transition:all .3s}
+.how-card:hover{border-color:rgba(255,109,0,.15);transform:translateY(-4px)}
+.how-step{font-family:'Space Mono',monospace;font-size:56px;font-weight:700;color:rgba(255,255,255,.03);position:absolute;top:16px;right:20px}
+.how-card:hover .how-step{color:rgba(255,109,0,.06)}
+.how-ti{font-family:'Space Mono',monospace;font-size:14px;font-weight:700;color:var(--white);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+.how-de{font-size:13px;color:var(--g35);line-height:1.7}
+.how-bt{margin-top:20px;font-family:'Space Mono',monospace;font-size:9px;color:var(--g10);letter-spacing:2px;text-transform:uppercase;padding-top:14px;border-top:1px solid var(--g06)}
+.modes-section{padding:0 48px 80px;max-width:1200px;margin:0 auto}
+.modes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.mode-card{background:var(--card);border:1px solid var(--g06);border-radius:16px;padding:28px;cursor:pointer;transition:all .3s}
+.mode-card:hover,.mode-card.active{border-color:var(--orange)}
+.mode-card.active{background:rgba(255,109,0,.03)}
+.mode-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px}
+.mode-pct{font-family:'Space Mono',monospace;font-size:32px;font-weight:700;color:var(--orange)}
+.mode-badge{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:2px;text-transform:uppercase;padding:4px 10px;border-radius:50px;background:rgba(255,109,0,.08);color:var(--orange)}
+.mode-name{font-family:'Space Mono',monospace;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+.mode-desc{font-size:13px;color:var(--g35);line-height:1.7;margin-bottom:16px}
+.mode-detail{display:flex;gap:6px;margin-bottom:6px;font-size:12px;color:var(--g35);line-height:1.5}
+.mode-detail .ck{color:var(--orange);font-weight:700;flex-shrink:0}
+.mode-wh{margin-top:16px;padding:10px 14px;background:rgba(255,255,255,.02);border-radius:8px;display:flex;justify-content:space-between;font-size:11px}
+.mode-wh-l{color:var(--g35)}
+.mode-wh-v{font-family:'Space Mono',monospace;font-weight:700;color:var(--orange)}
+.demo-section{padding:0 48px 80px;max-width:1200px;margin:0 auto}
+.demo-card{background:var(--card);border:1px solid var(--g06);border-radius:20px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr}
+.demo-col{padding:32px}
+.demo-col:first-child{border-right:1px solid var(--g06)}
+.demo-label{font-family:'Space Mono',monospace;font-size:9px;color:var(--g20);letter-spacing:3px;text-transform:uppercase;margin-bottom:12px;display:flex;justify-content:space-between}
+.demo-label .tag{color:var(--orange)}
+.demo-ta{width:100%;min-height:140px;background:rgba(255,255,255,.03);border:1px solid var(--g06);border-radius:10px;padding:14px;font-family:'Space Grotesk',sans-serif;font-size:13px;color:var(--white);resize:none;outline:none;line-height:1.7}
+.demo-ta:focus{border-color:rgba(255,109,0,.3)}
+.demo-ta::placeholder{color:var(--g10)}
+.demo-out{width:100%;min-height:140px;background:rgba(255,255,255,.02);border:1px solid var(--g06);border-radius:10px;padding:14px;font-size:13px;color:var(--g50);line-height:1.7;overflow:auto}
+.demo-btn{margin-top:12px;width:100%;padding:13px;font-family:'Space Mono',monospace;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;background:var(--orange);color:var(--white);border:none;border-radius:10px;cursor:pointer;transition:all .2s}
+.demo-btn:hover{background:var(--orange-l)}
+.demo-metrics{display:flex;gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid var(--g06);flex-wrap:wrap}
+.dm{text-align:center;flex:1;min-width:50px}
+.dmv{font-family:'Space Mono',monospace;font-size:15px;font-weight:700}
+.dml{font-size:7px;color:var(--g20);letter-spacing:1px;text-transform:uppercase;margin-top:2px;line-height:1.3}
+.comp-section{padding:0 48px 80px;max-width:1200px;margin:0 auto}
+.comp-toggle{display:flex;background:var(--card);border:1px solid var(--g06);border-radius:50px;padding:3px;width:fit-content;margin-bottom:20px}
+.comp-btn{padding:10px 24px;font-family:'Space Mono',monospace;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--g35);background:transparent;border:none;border-radius:50px;cursor:pointer;transition:all .25s}
+.comp-btn.active{background:var(--orange);color:var(--white)}
+.comp-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.comp-card{background:var(--card);border:1px solid var(--g06);border-radius:14px;padding:24px}
+.comp-card-label{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;margin-bottom:12px}
+.comp-card.before .comp-card-label{color:var(--red)}
+.comp-card.after .comp-card-label{color:var(--green)}
+.comp-card-text{font-size:13px;line-height:1.8;color:var(--g35)}
+.comp-card-text .waste{background:rgba(255,59,48,.08);color:rgba(255,59,48,.5);padding:1px 3px;border-radius:2px;text-decoration:line-through;text-decoration-color:rgba(255,59,48,.3)}
+.comp-metrics{display:flex;gap:14px;margin-top:16px;padding-top:12px;border-top:1px solid var(--g06)}
+.cmv{font-family:'Space Mono',monospace;font-size:14px;font-weight:700}
+.comp-card.before .cmv{color:var(--red)}
+.comp-card.after .cmv{color:var(--green)}
+.cml{font-size:8px;color:var(--g20);letter-spacing:1px;text-transform:uppercase;margin-top:2px}
+.calc-section{padding:0 48px 80px;max-width:1200px;margin:0 auto}
+.calc-card{background:var(--card);border:1px solid var(--g06);border-radius:20px;padding:44px}
+.calc-card h3{font-family:'Space Mono',monospace;font-size:18px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+.calc-card>p{font-size:14px;color:var(--g35);margin-bottom:32px;line-height:1.6}
+.calc-sl-label{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.calc-sl-label span{font-family:'Space Mono',monospace;font-size:10px;color:var(--g35);letter-spacing:2px;text-transform:uppercase}
+.calc-sl-label strong{font-family:'Space Mono',monospace;font-size:22px;font-weight:700;color:var(--orange)}
+.calc-sl{-webkit-appearance:none;width:100%;height:4px;border-radius:2px;background:var(--g06);outline:none;margin-bottom:32px}
+.calc-sl::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--orange);cursor:pointer;box-shadow:0 0 16px rgba(255,109,0,.3)}
+.calc-results{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding-top:28px;border-top:1px solid var(--g06)}
+.cr{text-align:center;padding:16px 8px}
+.crv{font-family:'Space Mono',monospace;font-size:26px;font-weight:700;color:var(--orange)}
+.crl{font-size:9px;color:var(--g20);letter-spacing:1px;text-transform:uppercase;margin-top:6px;line-height:1.3}
+.creq{font-size:9px;color:var(--g10);margin-top:3px}
+.calc-method{margin-top:20px;padding-top:16px;border-top:1px solid var(--g06);font-family:'Space Mono',monospace;font-size:8px;color:var(--g10);line-height:1.8}
+.counter-s{padding:80px 48px;text-align:center}
+.counter-v{font-family:'Space Mono',monospace;font-size:clamp(48px,10vw,96px);font-weight:700;line-height:1;transition:color .3s;cursor:default}
+.counter-v:hover{color:var(--orange)}
+.counter-u{font-family:'Space Mono',monospace;font-size:13px;color:var(--g35);letter-spacing:5px;text-transform:uppercase;margin-top:6px}
+.counter-sub{font-size:14px;color:var(--g35);margin-top:12px}
+.counter-sub strong{color:var(--g50)}
+.cta-s{padding:0 48px 100px;text-align:center}
+.cta-s h2{font-family:'Space Mono',monospace;font-size:clamp(22px,4vw,38px);font-weight:700;letter-spacing:-1px;margin-bottom:12px}
+.cta-s p{color:var(--g35);font-size:15px;max-width:460px;margin:0 auto 28px;line-height:1.6}
+.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+footer{padding:24px 48px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--g06)}
+footer span{font-family:'Space Mono',monospace;font-size:10px;color:var(--g20);letter-spacing:2px;text-transform:uppercase}
+footer .o{color:var(--orange);font-weight:700}
+.appear{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.appear.visible{opacity:1;transform:translateY(0)}
+@media(max-width:900px){.hero-intro{padding:60px 24px}.stats-section{margin:0 24px}.stats-row{flex-wrap:wrap}.stat-i{min-width:48%}.sec-h{padding:60px 24px 24px}.how-grid,.modes-grid,.comp-grid,.demo-card{grid-template-columns:1fr}.how-grid{padding:0 24px}.modes-section,.demo-section,.comp-section,.calc-section{padding-left:24px;padding-right:24px}.calc-results{grid-template-columns:1fr 1fr}.demo-col:first-child{border-right:none;border-bottom:1px solid var(--g06)}.counter-s,.cta-s{padding-left:24px;padding-right:24px}footer{padding:20px 24px;flex-direction:column;gap:6px}}
+</style>
+</head>
+<body>
+
+<nav id="nav" class="transparent">
+  <div class="nav-l">ECO PROMPT<span class="dot"></span></div>
+  <div class="nav-r"><span class="nav-edf">by EDF</span><button class="nav-cta" onclick="document.querySelector('.cta-s').scrollIntoView({behavior:'smooth'})">Installer →</button></div>
+</nav>
+
+<!-- ===== HERO — YOUR IMAGE ===== -->
+<div class="hero-visual" id="heroVisual">
+  <div class="scroll-hint">Scroll ↓</div>
+</div>
+
+<!-- ===== SITE ===== -->
+<div class="site">
+  <div class="hero-intro appear">
+    <div class="hero-ey"><span class="sq"></span> Extension Chrome — Gratuite</div>
+    <h1>ECO<br><span class="o">PROMPT</span></h1>
+    <div class="hero-sub-text">L'extension qui rend l'IA sobre.</div>
+    <p class="hero-desc">Une seule question à ChatGPT consomme <strong>autant d'électricité qu'une ampoule LED allumée 20 minutes</strong>. Plus de la moitié sert à du texte inutile. <span class="hl">Eco Prompt supprime ce gaspillage automatiquement.</span></p>
+    <div class="hero-badges" id="badges"></div>
+    <div class="hero-cta"><button class="btn-o" onclick="document.querySelector('.demo-section').scrollIntoView({behavior:'smooth'})">⚡ Voir la démo</button><a href="#" class="btn-gh">GitHub</a></div>
+  </div>
+
+  <div class="stats-section appear"><div class="stats-row">
+    <div class="stat-i"><div class="stat-v" id="s1">0</div><div class="stat-l"><strong>TWh par an</strong> — data centers IA.</div><div class="stat-explain">Plus que la Belgique.</div><div class="stat-src">IEA 2024</div></div>
+    <div class="stat-i"><div class="stat-v" id="s2">0</div><div class="stat-l">ChatGPT = <strong>2,9 Wh</strong>. Google = <strong>0,3 Wh</strong>.</div><div class="stat-explain">10× plus par question.</div><div class="stat-src">Goldman Sachs 2024</div></div>
+    <div class="stat-i"><div class="stat-v" id="s3">0</div><div class="stat-l"><strong>De l'énergie</strong> = texte inutile.</div><div class="stat-explain">Politesse, reformulations, listes.</div><div class="stat-src">Analyse 10K réponses GPT-4</div></div>
+    <div class="stat-i"><div class="stat-v">Gratuit</div><div class="stat-l"><strong>Open source</strong>.</div><div class="stat-explain">Pas de compte, pas de données.</div><div class="stat-src">MIT</div></div>
+  </div></div>
+
+  <div class="sec-h appear"><h2>COMMENT<br>ÇA MARCHE</h2><p>Trois étapes. Zéro effort.</p></div>
+  <div class="how-grid">
+    <div class="how-card appear"><div class="how-step">01</div><div><div class="how-ti">Installez</div><div class="how-de">Un clic. Chrome Web Store. S'active sur ChatGPT, Claude, Gemini…</div></div><div class="how-bt">2 secondes</div></div>
+    <div class="how-card appear" style="transition-delay:.1s"><div class="how-step">02</div><div><div class="how-ti">Choisissez</div><div class="how-de">Léger (-20%), modéré (-40%) ou maximum (-70%).</div></div><div class="how-bt">Vous gardez le contrôle</div></div>
+    <div class="how-card appear" style="transition-delay:.2s"><div class="how-step">03</div><div><div class="how-ti">Mesurez</div><div class="how-de">Compteur Wh par requête, équivalent quotidien, bilan cumulé.</div></div><div class="how-bt">Impact visible</div></div>
+  </div>
+
+  <div class="sec-h appear"><h2>TROIS MODES.<br>VOUS CHOISISSEZ.</h2><p>Plus le mode est élevé, plus l'IA va droit au but.</p></div>
+  <div class="modes-section appear"><div class="modes-grid">
+    <div class="mode-card" onclick="selMode(0)"><div class="mode-top"><div class="mode-pct">-20%</div><div class="mode-badge">Quotidien</div></div><div class="mode-name">Léger</div><div class="mode-desc">Supprime le superflu. Quasi invisible.</div><div class="mode-detail"><span class="ck">✓</span> Vire "Bien sûr !" et politesse</div><div class="mode-detail"><span class="ck">✓</span> Ne reformule plus la question</div><div class="mode-wh"><span class="mode-wh-l">Économie</span><span class="mode-wh-v">0,58 Wh</span></div></div>
+    <div class="mode-card active" onclick="selMode(1)"><div class="mode-top"><div class="mode-pct">-40%</div><div class="mode-badge">Meilleur compromis</div></div><div class="mode-name">Modéré</div><div class="mode-desc">Concis. Dense. L'essentiel.</div><div class="mode-detail"><span class="ck">✓</span> Réponses courtes</div><div class="mode-detail"><span class="ck">✓</span> Supprime listes inutiles</div><div class="mode-detail"><span class="ck">✓</span> Supprime redondances</div><div class="mode-wh"><span class="mode-wh-l">Économie</span><span class="mode-wh-v">1,16 Wh</span></div></div>
+    <div class="mode-card" onclick="selMode(2)"><div class="mode-top"><div class="mode-pct">-70%</div><div class="mode-badge">Ultra-sobre</div></div><div class="mode-name">Maximum</div><div class="mode-desc">1-2 phrases. Juste l'info.</div><div class="mode-detail"><span class="ck">✓</span> 1-2 phrases max</div><div class="mode-detail"><span class="ck">✓</span> Texte brut</div><div class="mode-wh"><span class="mode-wh-l">Économie</span><span class="mode-wh-v">2,03 Wh</span></div></div>
+  </div></div>
+
+  <div class="sec-h appear"><h2>ESSAYEZ<br>EN LIVE</h2><p>Tapez une question. Voyez la différence.</p></div>
+  <div class="demo-section appear"><div class="demo-card">
+    <div class="demo-col"><div class="demo-label"><span>Votre question</span><span class="tag" id="dml">Mode : Modéré</span></div><textarea class="demo-ta" id="di" placeholder="Ex : C'est quoi la relativité ?"></textarea><button class="demo-btn" id="dbtn" onclick="simResp()">⚡ Comparer avec Eco Prompt</button></div>
+    <div class="demo-col"><div class="demo-label"><span>Réponse Eco Prompt</span><span class="tag" id="dsav"></span></div><div class="demo-out" id="dout">La réponse apparaîtra ici…</div><div class="demo-metrics"><div class="dm"><div class="dmv" style="color:var(--red)" id="dmB">—</div><div class="dml">Sans</div></div><div class="dm"><div class="dmv" style="color:var(--green)" id="dmA">—</div><div class="dml">Avec</div></div><div class="dm"><div class="dmv" style="color:var(--orange)" id="dmS">—</div><div class="dml">Éco.</div></div><div class="dm"><div class="dmv" style="color:var(--white)" id="dmWB">—</div><div class="dml">Mots av.</div></div><div class="dm"><div class="dmv" style="color:var(--green)" id="dmWA">—</div><div class="dml">Mots ap.</div></div><div class="dm"><div class="dmv" style="color:var(--orange)" id="dmE">—</div><div class="dml">= LED</div></div></div></div>
+  </div></div>
+
+  <div class="sec-h appear"><h2>MÊME RÉPONSE.<br>MOINS D'ÉNERGIE.</h2><p>Le texte barré = énergie gaspillée.</p></div>
+  <div class="comp-section appear"><div class="comp-toggle" id="ct"></div><div class="comp-grid" id="cg"></div></div>
+
+  <div class="sec-h appear"><h2>CALCULEZ<br>VOTRE IMPACT</h2><p>Combien de requêtes IA par jour ?</p></div>
+  <div class="calc-section appear"><div class="calc-card">
+    <h3>Empreinte IA annuelle</h3><p>2,9 Wh/requête · Mode modéré (-40%).</p>
+    <div class="calc-sl-label"><span>Requêtes / jour</span><strong id="cv">20</strong></div>
+    <input type="range" class="calc-sl" id="cs" min="1" max="200" value="20">
+    <div class="calc-results"><div class="cr"><div class="crv" id="ck">0</div><div class="crl">kWh/an</div><div class="creq" id="cke"></div></div><div class="cr"><div class="crv" id="cc">0</div><div class="crl">g CO₂</div><div class="creq" id="cce"></div></div><div class="cr"><div class="crv" id="cp">0</div><div class="crl">Charges tel.</div><div class="creq" id="cpe"></div></div><div class="cr"><div class="crv" id="cl">0</div><div class="crl">H. LED</div><div class="creq" id="cle"></div></div></div>
+    <div class="calc-method">2,9Wh × 40% = 1,16Wh · CO₂ 56g/kWh · Tel 10Wh · LED 9W</div>
+  </div></div>
+
+  <div class="counter-s appear"><div class="counter-v" id="counter">12 847</div><div class="counter-u">Wh économisés</div><p class="counter-sub">= <strong id="phones">1 285</strong> charges smartphone</p></div>
+  <div class="cta-s appear"><h2>2,9 Wh par question.<br>-70% avec Eco Prompt.</h2><p>Même qualité. Moins de gaspillage. Gratuit.</p><div class="cta-btns"><button class="btn-o">⚡ Ajouter à Chrome</button><a href="#" class="btn-gh">GitHub</a></div></div>
+</div>
+<footer><span><span class="o">ECO PROMPT</span> — <span class="o">EDF</span></span><span>Open source — 2025</span></footer>
+
+<script>
+// NAV
+const hv=document.getElementById('heroVisual');
+addEventListener('scroll',()=>{document.getElementById('nav').className=hv.getBoundingClientRect().bottom>60?'transparent':'solid'});
+
+// LOGIC
+const WPW=.012,SMWH=10,LEDW=9,CO2G=56;
+const MODES=[{n:'Léger',p:20,wh:.58},{n:'Modéré',p:40,wh:1.16},{n:'Maximum',p:70,wh:2.03}];
+let cM=1;
+function selMode(i){cM=i;document.querySelectorAll('.mode-card').forEach((e,j)=>e.classList.toggle('active',j===i));document.getElementById('dml').textContent='Mode : '+MODES[i].n;updCalc()}
+['ChatGPT','Claude','Gemini','Mistral','Copilot','Perplexity'].forEach(n=>{const b=document.createElement('span');b.className='hb active';b.textContent=n;b.onclick=()=>b.classList.toggle('active');document.getElementById('badges').appendChild(b)});
+const obs=new IntersectionObserver(en=>{en.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}})},{threshold:.1});
+document.querySelectorAll('.appear').forEach(e=>obs.observe(e));
+function animV(el,t,s='',d=1500){const st=performance.now();function u(n){const p=Math.min((n-st)/d,1);el.textContent=Math.round((1-Math.pow(1-p,3))*t)+s;if(p<1)requestAnimationFrame(u)}requestAnimationFrame(u)}
+const sO=new IntersectionObserver(en=>{en.forEach(e=>{if(e.isIntersecting){animV(document.getElementById('s1'),85,' TWh');animV(document.getElementById('s2'),10,'×');animV(document.getElementById('s3'),52,'%');sO.unobserve(e.target)}})},{threshold:.3});
+sO.observe(document.querySelector('.stats-section'));
+
+const STD="Bien sûr ! Je serais ravi. La relativité est fondamentale.\n\nRestreinte (1905) : lumière constante. Générale (1915) : masse déforme espace-temps.\n\nGPS : 38 μs/jour sinon 10 km erreur.\n\nJ'espère que c'est utile ! N'hésitez pas !";
+const ECO="Relativité restreinte (1905) : lumière constante, temps ralentit. Générale (1915) : masse déforme espace-temps. GPS : 38 μs/jour de correction.";
+function cW(s){return s.trim().split(/\s+/).length}
+function simResp(){const i=document.getElementById('di').value;if(!i.trim()){document.getElementById('di').style.borderColor='rgba(255,59,48,.4)';setTimeout(()=>document.getElementById('di').style.borderColor='',2000);return}const btn=document.getElementById('dbtn');btn.textContent='⏳';btn.style.opacity='.6';const wB=cW(STD),wA=cW(ECO),whB=(wB*WPW).toFixed(2),whA=(wA*WPW).toFixed(2),whS=(whB-whA).toFixed(2),pS=Math.round((1-wA/wB)*100),ledM=Math.round((whS/LEDW)*60);setTimeout(()=>{const o=document.getElementById('dout');o.textContent='';let j=0;function t(){if(j<ECO.length){o.textContent+=ECO[j];j++;setTimeout(t,5+Math.random()*8)}}t();document.getElementById('dmB').textContent=whB+'Wh';document.getElementById('dmA').textContent=whA+'Wh';document.getElementById('dmS').textContent='-'+pS+'%';document.getElementById('dmWB').textContent=wB;document.getElementById('dmWA').textContent=wA;document.getElementById('dmE').textContent=ledM+'m';document.getElementById('dsav').textContent=whS+'Wh';btn.textContent='✓';btn.style.opacity='1';btn.style.background='#00C853';setTimeout(()=>{btn.textContent='⚡ Comparer avec Eco Prompt';btn.style.background=''},2500)},1100)}
+
+const EX=[{n:'Question',b:'<span class="waste">Bien sûr !</span> Photosynthèse : lumière → énergie. <span class="waste">Voici :</span>\n\nCO₂ + eau + lumière → glucose + O₂.\n\n<span class="waste">N\'hésitez pas !</span>',a:'CO₂ + eau + lumière → glucose + O₂.',wB:78,wA:24},{n:'Code',b:'<span class="waste">Bien sûr !</span> Trier JS <span class="waste">: simple</span> :\n\n[3,1,2].sort((a,b)=>a-b)\n\n<span class="waste">Ça aide ?</span>',a:'[3,1,2].sort((a,b)=>a-b)',wB:89,wA:8},{n:'Conseil',b:'<span class="waste">Excellente question !</span> Dormir <span class="waste">: tips</span> :\n\n0 écran 1h, 18°C, horaires fixes, 0 café 14h.\n\n<span class="waste">Bon courage !</span>',a:'0 écran 1h avant, 18°C, horaires fixes, 0 café après 14h.',wB:96,wA:18}];
+function initC(){EX.forEach((e,i)=>{const b=document.createElement('button');b.className='comp-btn'+(i===0?' active':'');b.textContent=e.n;b.onclick=()=>showE(i);document.getElementById('ct').appendChild(b)});showE(0)}
+function showE(i){document.querySelectorAll('.comp-btn').forEach((b,j)=>b.classList.toggle('active',j===i));const e=EX[i],whB=(e.wB*WPW).toFixed(2),whA=(e.wA*WPW).toFixed(2),p=Math.round((1-e.wA/e.wB)*100),s=(whB-whA).toFixed(2);document.getElementById('cg').innerHTML=`<div class="comp-card before"><div class="comp-card-label">Sans · ${e.wB} mots</div><div class="comp-card-text">${e.b.replace(/\n/g,'<br>')}</div><div class="comp-metrics"><div><div class="cmv">${whB}Wh</div><div class="cml">Conso</div></div></div></div><div class="comp-card after"><div class="comp-card-label">Avec · ${e.wA} mots</div><div class="comp-card-text">${e.a}</div><div class="comp-metrics"><div><div class="cmv">${whA}Wh</div><div class="cml">Conso</div></div><div><div class="cmv">-${p}%</div><div class="cml">Énergie</div></div></div></div>`}
+initC();
+
+const sl=document.getElementById('cs');
+function updCalc(){const v=parseInt(sl.value);document.getElementById('cv').textContent=v;const sWh=v*MODES[cM].wh*365,sK=sWh/1000,sCO2=sK*CO2G,ph=Math.round(sWh/SMWH),le=Math.round(sWh/LEDW);document.getElementById('ck').textContent=sK<10?sK.toFixed(1):Math.round(sK).toLocaleString('fr-FR');document.getElementById('cc').textContent=sCO2<1000?Math.round(sCO2):(sCO2/1000).toFixed(1)+'k';document.getElementById('cp').textContent=ph.toLocaleString('fr-FR');document.getElementById('cl').textContent=le.toLocaleString('fr-FR');document.getElementById('cke').textContent=sK>4.77?'≈'+(sK/4770*100).toFixed(2)+'% foyer/an':'';document.getElementById('cce').textContent=sCO2>100?'≈'+Math.round(sCO2/140)+'km voiture':'';document.getElementById('cpe').textContent=ph>365?'≈'+(ph/365).toFixed(1)+'/j':'';document.getElementById('cle').textContent=le>24?'≈'+Math.round(le/24)+'j non-stop':''}
+sl.addEventListener('input',updCalc);updCalc();
+let val=12847;setInterval(()=>{val+=Math.floor(Math.random()*4)+1;document.getElementById('counter').textContent=val.toLocaleString('fr-FR');document.getElementById('phones').textContent=Math.round(val/SMWH).toLocaleString('fr-FR')},2200);
+</script>
+</body>
+</html>
